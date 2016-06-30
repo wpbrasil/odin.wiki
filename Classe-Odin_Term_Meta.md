@@ -621,7 +621,7 @@ function category_term_meta_example() {
     );
 }
 
-add_action( 'init', 'video_metabox_example', 1 );
+add_action( 'init', 'category_term_meta_example', 1 );
 ```
 
 ## Screenshot ##
