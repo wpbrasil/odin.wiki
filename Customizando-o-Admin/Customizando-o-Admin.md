@@ -2,9 +2,7 @@
 
 ## Admin CSS ##
 
-Adiciona uma folha de estilos personalizada no admin do WordPress.
-
-`odin_admin_css();`
+É possível adiciona estilos CSS personalizados no admin do WordPress através do arquivo [`odin/inc/assets/css/custom-admin.css`].
 
 ## Remover logo do WP ##
 ### Barra de Adm ###
