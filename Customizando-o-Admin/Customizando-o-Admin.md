@@ -2,7 +2,7 @@
 
 ## Admin CSS ##
 
-É possível adiciona estilos CSS personalizados no admin do WordPress através do arquivo [`odin/inc/assets/css/custom-admin.css`](https://github.com/wpbrasil/odin/blob/master/inc/assets/css/custom-admin.css).
+É possível trocar o logo na tela de login do WordPress ou adicionar estilos CSS personalizados no admin do WordPress através do arquivo [`odin/inc/assets/css/custom-admin.css`](https://github.com/wpbrasil/odin/blob/master/inc/assets/css/custom-admin.css).
 
 ## Remover logo do WP ##
 ### Barra de Adm ###
