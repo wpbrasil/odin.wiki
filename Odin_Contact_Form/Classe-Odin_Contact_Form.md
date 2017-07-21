@@ -31,7 +31,7 @@ add_action( 'init', array( odin_contact_form(), 'init' ), 1 );
 Isso apenas cria a instância do formulário!
 Você ainda precisa adicionar os campos e também exibir ele no tema.
 
-## Criando um formulário de contato: ##
+## Adicionando campos ao formulário de contato: ##
 
 Adicione os campos utilizando o método `set_fields()` como por exemplo:
 ```php
