@@ -286,12 +286,12 @@ Para indicar quais serão os termos de taxonomias para o post utilize o método 
 
 ```php
 $form->set_terms( array(
-	'category',
-	'post_tag',
+	'category' => 'category_field',
+	'post_tag' => 'post_tag_field',
 ) );
 ```
 
-Irá receber uma array com o ID de cada field.
+Irá receber uma array com as chaves sendo a taxonomia e os valores o ID de cada field.
 
 ## Exibindo Formulário de Contato no tema: ##
 
@@ -304,6 +304,6 @@ echo odin_contact_form()->render();
 
 ## Código fonte: ##
 
-Odin_Contact_Form esta localizado em [`core/classes/class-post-form.php`](https://github.com/wpbrasil/odin/blob/master/core/classes/class-post-form.php).
+Odin_Post_Form esta localizado em [`core/classes/class-post-form.php`](https://github.com/wpbrasil/odin/blob/master/core/classes/class-post-form.php).
 
 [top](#)
