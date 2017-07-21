@@ -301,6 +301,120 @@ Veja um exemplo com a função que chamamos de ```odin_contact_form()```:
 ```php
 echo odin_contact_form()->render();
 ```
+## Exemplo completo: ##
+
+Formulário simples com **Título do Post**, **Conteúdo do Post**, **Categoria**, **Tags**, **Nome do Autor** e **E-mail do Autor**:
+
+```php
+require_once get_template_directory() . '/core/classes/abstracts/abstract-front-end-form.php';
+require_once get_template_directory() . '/core/classes/class-contact-form.php';
+
+function odin_post_form() {
+    $form = new Odin_Post_Form(
+        'form_id', // ID do formulário
+        'post', // Tipo de post a ser criado. Padrão: 'post'
+        'draft', // Status do post ao ser criado. Padrão: 'draft'
+        array( 'class' => 'form' ) // Atributos do formulário. Padrão: 'array()'
+    );
+
+    $form->set_title_field( 'post_title' );
+    $form->set_content_field( 'post_content' );
+    $form->set_terms( array(
+    	'category' => 'category_field',
+    	'post_tag' => 'post_tag_field',
+    ) );
+    $form->set_custom_fields( array(
+    	'author_name',
+    	'author_mail',
+    ) );
+
+    $form->set_fields(
+	    array(
+	        array(
+	            'fields' => array(
+	                array(
+	                    'id'          => 'post_title', // Obrigatório
+	                    'label'       => array(
+	                        'text'  => __( 'Título do Post', 'odin' ), // Obrigatório
+	                        'class' => 'example-class example-class-2'
+	                    ),
+	                    'type'        => 'text', // Obrigatório
+	                    'required'    => true, // Opcional (bool)
+	                    'attributes'  => array( // Opcional (html input elements)
+	                        'placeholder' => __( 'Digite o título do post' )
+	                    )
+	                ),
+	                array(
+	                    'id'          => 'post_content', // Obrigatório
+	                    'label'       => array(
+	                        'text'  => __( 'Conteúdo do Post', 'odin' ), // Obrigatório
+	                        'class' => 'example-class example-class-2'
+	                    ),
+	                    'type'        => 'textarea', // Obrigatório
+	                    'required'    => true, // Opcional (bool)
+	                ),
+	            )
+	        ),
+	        array(
+	            'fields' => array(
+	                array(
+	                    'id'          => 'category_field', // Obrigatório
+	                    'label'       => array(
+	                        'text'  => __( 'Categoria do Post', 'odin' ), // Obrigatório
+	                        'class' => 'example-class example-class-2',
+	                    ),
+	                    'type'        => 'select', // Obrigatório
+	                    'required'    => true, // Opcional (bool)
+	                    'default'	  => '1',
+	                    'options'	  => get_terms( array(
+					    	'taxonomy'		=> 'category',
+					    	'hide_empty'	=> false,
+					    	'fields'		=> 'id=>name',
+					    ) ),
+	                ),
+	                array(
+	                    'id'          => 'post_tag_field', // Obrigatório
+	                    'label'       => array(
+	                        'text'  => __( 'Tags do Post', 'odin' ), // Obrigatório
+	                        'class' => 'example-class example-class-2',
+	                    ),
+	                    'type'        => 'text', // Obrigatório
+	                    'required'    => true, // Opcional (bool)
+	                ),
+	                array(
+	                    'id'          => 'author_name', // Obrigatório
+	                    'label'       => array(
+	                        'text'  => __( 'Nome do Autor', 'odin' ), // Obrigatório
+	                        'class' => 'example-class example-class-2',
+	                    ),
+	                    'type'        => 'text', // Obrigatório
+	                    'required'    => true, // Opcional (bool)
+	                ),
+	                array(
+	                    'id'          => 'author_mail', // Obrigatório
+	                    'label'       => array(
+	                        'text'  => __( 'E-mail do Autor', 'odin' ), // Obrigatório
+	                        'class' => 'example-class example-class-2',
+	                    ),
+	                    'type'        => 'email', // Obrigatório
+	                    'required'    => true, // Opcional (bool)
+	                ),
+	            )
+	        )
+	    )
+	);
+
+    return $form;
+}
+
+add_action( 'init', array( odin_post_form(), 'init' ), 1 );
+```
+
+Depois no tema basta adicionar a seguinte linha para mostrar o formulário
+
+```php
+echo odin_post_form()->render();
+```
 
 ## Código fonte: ##
 
