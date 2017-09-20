@@ -396,7 +396,9 @@ function odin_contact_form() {
                 'fields' => array(
                     array(
                         'id'          => 'sender_name', // Required
-                        'label'       => array(__( 'Nome', 'odin' ), // Required
+                        'label'       => array(
+                            'text'      => __( 'Nome', 'odin' ), // Required
+                        ),
                         'type'        => 'text', // Required
                         'required'    => true, // Optional (bool)
                         'attributes'  => array( // Optional (html input elements)
@@ -409,7 +411,9 @@ function odin_contact_form() {
                 'fields' => array(
                     array(
                         'id'          => 'sender_email', // Required
-                        'label'       => array(__( 'E-mail', 'odin' ), // Required
+                        'label'       => array(
+                            'text'      => __( 'E-mail', 'odin' ), // Required
+                        ),
                         'type'        => 'email', // Required
                         'required'    => true, // Optional (bool)
                         'attributes'  => array( // Optional (html input elements)
@@ -419,7 +423,9 @@ function odin_contact_form() {
                     ),
                     array(
                         'id'          => 'sender_message', // Required
-                        'label'       => array(__( 'Mensagem', 'odin' ), // Required
+                        'label'       => array(
+                            'text'      => __( 'Mensagem', 'odin' ), // Required
+                        ),
                         'type'        => 'textarea', // Required
                         'required'    => true, // Optional (bool)
                         'attributes'  => array( // Optional (html input elements)
@@ -428,7 +434,9 @@ function odin_contact_form() {
                     ),
                     array(
                         'id'          => 'sender_file', // Required
-                        'label'       => array(__( 'Arquivo', 'odin' ), // Required
+                        'label'       => array(
+                            'text'      => __( 'Arquivo', 'odin' ), // Required
+                        ),
                         'type'        => 'file', // Required
                         'required'    => true, // Optional (bool)
                     )
