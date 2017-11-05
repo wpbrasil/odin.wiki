@@ -107,7 +107,7 @@ array(
         'type'     => 'email',
         'required' => 'required',
         'class'    => 'regular-text',
-        'styles'   => 'background: #444;'
+        'style'   => 'background: #444;'
     )
 )
 ```
